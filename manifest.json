@@ -1,0 +1,21 @@
+{
+  "name": "Yeriel Bracha Computing Quiz",
+  "short_name": "Computing Quiz",
+  "description": "Offline ready BECE Computing Mock Test",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ff7b00",
+  "theme_color": "#ff7b00",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/ff7b00/ffffff?text=Quiz",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/ff7b00/ffffff?text=Quiz",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
