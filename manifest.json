@@ -8,12 +8,12 @@
   "theme_color": "#ff7b00",
   "icons": [
     {
-      "src": "https://via.placeholder.com/192/ff7b00/ffffff?text=Quiz",
+      "src": "icon.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://via.placeholder.com/512/ff7b00/ffffff?text=Quiz",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
