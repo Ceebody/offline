@@ -395,7 +395,7 @@
         <p>📚 <strong>Subject:</strong> Introduction to Computing - BECE Mock Test</p>
         <marquee>Just select the correct answer for each question!</marquee>
         <p>⏱️ <strong>Time Limit:</strong> 30 minutes</p>
-        <p>❓ <strong>Questions:</strong> 40 questions (all questions included)</p>
+        <p>❓ <strong>Questions:</strong> 85 questions (all questions included)</p>
         <p>🎯 <strong>Instructions:</strong> Use Next and Previous to navigate, click Submit when done</p>
       </div>
       <button id="startBtn">🎯 Sure, Let's Start Quiz!</button>
@@ -407,7 +407,7 @@
     <!-- Quiz Area -->
     <div id="quizArea" class="hidden">
       <div class="quiz-header">
-        <div class="question-counter" id="questionCounter">Question 1 of 40</div>
+        <div class="question-counter" id="questionCounter">Question 1 of 85</div>
         <div class="timer" id="timer">30:00</div>
       </div>
       
@@ -457,17 +457,17 @@
       });
     }
 
-    const QUIZ_DURATION = 30 * 60;
-    const TOTAL_QUESTIONS = 40; 
+    const QUIZ_DURATION = 60 * 60;
+    const TOTAL_QUESTIONS = 85; 
     const COOLDOWN_HOURS = 12;
 
     const quizData = [
       { id: 1, question: "What are the two main aspects of the dual nature of network systems?", options: ["Hardware and Software components", "Physical components and Logical/Physical layout", "Clients and Servers", "LAN and WAN connections"], correctAnswer: 1, explanation: "Network systems have a dual nature consisting of Physical Components and Logical/Physical Layout." },
       { id: 2, question: "What is a client in a network?", options: ["A dedicated computer that stores shared data", "A device that connects to the network to access shared resources", "A device that routes data between networks", "A central hub that manages network traffic"], correctAnswer: 1, explanation: "A client is a device that connects to the network to access shared resources." },
-      { id: 3, question: "What is the primary function of a server?", options: ["To connect multiple networks together", "To broadcast data to all connected devices", "To store and manage shared data and resources while managing access and security", "To convert digital signals to analog"], correctAnswer: 2, explanation: "A server stores and manages shared data and resources." },
+      { id: 3, question: "What is the primary function of a server?", options: ["To connect multiple networks together", "To convert digital signals to analog", "To store and manage shared data and resources while managing access and security", "To provide physical connections between devices"], correctAnswer: 2, explanation: "A server stores and manages shared data and resources." },
       { id: 4, question: "How does a hub process data?", options: ["It examines data and routes it only to the intended device", "It converts digital signals to analog", "It receives data and broadcasts it to all connected devices", "It stores data for later retrieval"], correctAnswer: 2, explanation: "A hub simply receives data and broadcasts it to all connected devices." },
       { id: 5, question: "What makes a switch different from a hub?", options: ["It's less expensive than a hub", "It only works with wireless connections", "It's an active device that examines data and routes it only to the intended device", "It requires no power to operate"], correctAnswer: 2, explanation: "A switch examines received data and routes it only to the intended device." },
-      { id: 6, question: "What is the primary function of a router?", options: ["To connect devices on a single LAN", "To convert digital signals to analog", "To connect multiple different networks together and route data between them", "To provide physical connections between devices"], correctAnswer: 2, explanation: "A router connects multiple different networks and routes data between them." },
+      { id: 6, question: "What is the primary function of a router?", options: ["To connect devices on a single LAN", "To convert digital signals to analog", "To connect multiple different networks together and route data between them", "To provide physical connections using cables"], correctAnswer: 2, explanation: "A router connects multiple different networks and routes data between them." },
       { id: 7, question: "What does a modem do?", options: ["Connects multiple devices on a LAN", "Connects a network to the Internet and converts digital data to analog signals", "Routes data between different networks", "Provides physical connections using cables"], correctAnswer: 1, explanation: "A modem connects a network to the Internet by converting signals." },
       { id: 8, question: "Which cable type is standard for LANs?", options: ["Fiber optic", "Coaxial", "Ethernet (Cat5, Cat5e, Cat6, Cat6a)", "USB"], correctAnswer: 2, explanation: "Ethernet cables are the standard for LANs." },
       { id: 9, question: "What is a network topology?", options: ["The type of cables used in a network", "The speed of data transmission", "The physical and logical layout of the devices on a network", "The brand of networking equipment"], correctAnswer: 2, explanation: "A topology is the layout of devices on a network." },
@@ -501,7 +501,52 @@
       { id: 37, question: "What is required for Mesh and Hybrid?", options: ["Few connections", "Wireless", "Extensive physical connections and maintenance", "Simple equipment"], correctAnswer: 2, explanation: "They need robust physical infrastructure." },
       { id: 38, question: "Which topology provides a central point of control?", options: ["Bus", "Ring", "Star", "Mesh"], correctAnswer: 2, explanation: "Control is at the central hub." },
       { id: 39, question: "Which topology has each device connected to exactly two others?", options: ["Star", "Bus", "Mesh", "Ring"], correctAnswer: 3, explanation: "This forms the ring loop." },
-      { id: 40, question: "Which topology is best for maximum redundancy regardless of cost?", options: ["Bus", "Star", "Ring", "Mesh"], correctAnswer: 3, explanation: "Mesh offers every possible path." }
+      { id: 40, question: "Which topology is best for maximum redundancy regardless of cost?", options: ["Bus", "Star", "Ring", "Mesh"], correctAnswer: 3, explanation: "Mesh offers every possible path." },
+      { id: 41, question: "Kwesi is writing instructions for a computer to calculate students’ averages automatically; which concept is he using?", options: ["Programming", "Formatting", "Scanning", "Printing"], correctAnswer: 0, explanation: "Writing instructions for a computer to execute tasks is called programming." },
+      { id: 42, question: "Adjoa writes a set of step-by-step instructions for a computer to display “Welcome” on the screen; what is this set of instructions called?", options: ["Program", "Folder", "Database", "Network"], correctAnswer: 0, explanation: "A program is a set of instructions that a computer follows to perform a task." },
+      { id: 43, question: "A learner wants to write and test Python code on the same platform that highlights errors automatically; which tool should he use?", options: ["IDE", "Spreadsheet", "Word processor", "Browser"], correctAnswer: 0, explanation: "An Integrated Development Environment (IDE) provides tools for writing, testing, and debugging code." },
+      { id: 44, question: "Kojo uses a software environment that allows him to write code, debug errors and run programs in one place; which environment is this?", options: ["Integrated Development Environment", "Control Panel", "File Manager", "Task Manager"], correctAnswer: 0, explanation: "An Integrated Development Environment (IDE) is a software suite that consolidates basic tools for software development." },
+      { id: 45, question: "When coding, an IDE shows coloured text and points out syntax errors before running the program; what is the main importance of this feature?", options: ["It helps detect errors early", "It stores files online", "It connects to the internet", "It compresses files"], correctAnswer: 0, explanation: "Syntax highlighting and error detection help programmers identify issues before execution." },
+      { id: 46, question: "A student converts the binary number 1010 to decimal while solving a programming task; what is the correct decimal value?", options: ["8", "9", "10", "12"], correctAnswer: 2, explanation: "Binary 1010 equals (1×8)+(0×4)+(1×2)+(0×1) = 10 in decimal." },
+      { id: 47, question: "In a computing class, Ama converts the binary number 1101 to decimal; which answer should she obtain?", options: ["11", "12", "13", "14"], correctAnswer: 2, explanation: "Binary 1101 equals (1×8)+(1×4)+(0×2)+(1×1) = 13 in decimal." },
+      { id: 48, question: "Kofi enters the expression 6 + 4 × 2 in a program; according to operator precedence, what will be the result?", options: ["20", "14", "16", "18"], correctAnswer: 1, explanation: "According to operator precedence, multiplication is performed before addition: 6 + (4 × 2) = 6 + 8 = 14." },
+      { id: 49, question: "A student writes (6 + 4) × 2 in a program; what result will the computer display?", options: ["20", "14", "16", "12"], correctAnswer: 0, explanation: "Parentheses override operator precedence: (6 + 4) × 2 = 10 × 2 = 20." },
+      { id: 50, question: "A school museum displays vacuum tube computers as the earliest machines; which generation of computers used vacuum tubes?", options: ["First generation", "Second generation", "Third generation", "Fourth generation"], correctAnswer: 0, explanation: "First-generation computers (1940s-1950s) used vacuum tubes for circuitry." },
+      { id: 51, question: "Computers that used transistors instead of vacuum tubes belong to which generation?", options: ["First generation", "Second generation", "Third generation", "Fifth generation"], correctAnswer: 1, explanation: "Second-generation computers (1950s-1960s) used transistors, which were smaller, faster, and more reliable than vacuum tubes." },
+      { id: 52, question: "Integrated circuits improved computer speed and reduced size; which generation introduced this technology?", options: ["First", "Second", "Third", "Fourth"], correctAnswer: 2, explanation: "Third-generation computers (1960s-1970s) used integrated circuits, which placed multiple transistors on a single chip." },
+      { id: 53, question: "Modern computers that use microprocessors are classified under which generation?", options: ["Second", "Third", "Fourth", "Fifth"], correctAnswer: 2, explanation: "Fourth-generation computers (1970s-present) use microprocessors, which integrate the entire CPU on a single chip." },
+      { id: 54, question: "A student starts a computer and sees icons such as Recycle Bin and This PC on the desktop; which operating system is likely running?", options: ["Windows", "Linux", "Android", "iOS"], correctAnswer: 0, explanation: "Windows operating system uses icons like Recycle Bin and This PC on the desktop." },
+      { id: 55, question: "Kojo installs a computer system that uses graphical icons and windows to help users interact with the computer; which type of system is this?", options: ["Operating system", "Compiler", "Spreadsheet", "Antivirus"], correctAnswer: 0, explanation: "An operating system with a graphical user interface (GUI) uses icons and windows for user interaction." },
+      { id: 56, question: "In the computer lab, each student logs into Windows using their own username and password; what feature allows this?", options: ["User accounts", "File extension", "Firewall", "Clipboard"], correctAnswer: 0, explanation: "User accounts allow individual users to log in with their own credentials and settings." },
+      { id: 57, question: "A teacher creates separate login profiles so students cannot access each other’s files; what is the main reason for this?", options: ["Security", "Decoration", "Storage increase", "Faster internet"], correctAnswer: 0, explanation: "Separate user accounts provide security by isolating each user's files and settings." },
+      { id: 58, question: "A learner saves assignments in a folder named “ICT Homework” so they can be easily located later; what is the main purpose of a folder?", options: ["Organise files", "Run programs", "Delete data", "Print documents"], correctAnswer: 0, explanation: "Folders are used to organize and store files in a structured manner." },
+      { id: 59, question: "Ama groups several related files inside one digital container on the computer; what is this container called?", options: ["Folder", "Icon", "Shortcut", "Toolbar"], correctAnswer: 0, explanation: "A folder is a digital container used to group and organize related files." },
+      { id: 60, question: "When saving a document, Kojo notices the file name ends with .docx; what does this represent?", options: ["File extension", "Folder name", "Program code", "Virus"], correctAnswer: 0, explanation: "A file extension (.docx) indicates the file type and which program should open it." },
+      { id: 61, question: "A student receives a file named report.pdf from a teacher; what does .pdf indicate?", options: ["File type", "Password", "Folder location", "File size"], correctAnswer: 0, explanation: "The .pdf extension indicates that the file is a Portable Document Format file." },
+      { id: 62, question: "After mistakenly deleting an assignment, a learner restores it from a special location on the desktop; which location is this?", options: ["Recycle Bin", "Control Panel", "Desktop folder", "Taskbar"], correctAnswer: 0, explanation: "Deleted files are moved to the Recycle Bin where they can be restored." },
+      { id: 63, question: "A user deletes a file but later empties the Recycle Bin; what happens to the file?", options: ["Permanently deleted", "Moved to desktop", "Copied to cloud", "Converted to another format"], correctAnswer: 0, explanation: "Emptying the Recycle Bin permanently deletes files from the computer." },
+      { id: 64, question: "Akosua opens Google Chrome to visit websites and read online news; what type of software is Google Chrome?", options: ["Web browser", "Search engine", "Word processor", "Operating system"], correctAnswer: 0, explanation: "Google Chrome is a web browser used to access and view websites." },
+      { id: 65, question: "When Kofi types a website address and views pages on the internet, which type of application is he using?", options: ["Web browser", "Database", "Spreadsheet", "Compiler"], correctAnswer: 0, explanation: "A web browser is used to access and display web pages from the internet." },
+      { id: 66, question: "Ama wants to find information about climate change by typing keywords online; which tool should she use?", options: ["Search engine", "File manager", "Paint program", "Antivirus"], correctAnswer: 0, explanation: "A search engine helps users find information on the internet by entering keywords." },
+      { id: 67, question: "Kojo types a question into Google and receives many links to websites; what service provided those results?", options: ["Search engine", "Web server", "Social network", "Email client"], correctAnswer: 0, explanation: "A search engine indexes web content and provides relevant links based on user queries." },
+      { id: 68, question: "A student uses Facebook to communicate and share pictures with friends; what category of internet service is this?", options: ["Social media", "Web browser", "Operating system", "Database"], correctAnswer: 0, explanation: "Facebook is a social media platform used for communication and sharing content." },
+      { id: 69, question: "Twitter, Instagram and Facebook are mainly used for interaction and sharing content online; what are they collectively called?", options: ["Social media platforms", "Programming tools", "Web servers", "Operating systems"], correctAnswer: 0, explanation: "Twitter, Instagram, and Facebook are examples of social media platforms." },
+      { id: 70, question: "The global network that connects millions of computers for communication and information sharing is known as the _____.", options: ["Internet", "Intranet", "Database", "Spreadsheet"], correctAnswer: 0, explanation: "The Internet is the global network connecting millions of private, public, academic, business, and government networks." },
+      { id: 71, question: "When students use Wi-Fi in the lab to access websites and send messages worldwide, which system are they using?", options: ["Internet", "Folder network", "File system", "Operating environment"], correctAnswer: 0, explanation: "Wi-Fi provides wireless access to the Internet for browsing websites and communicating." },
+      { id: 72, question: "A teacher sends homework to students electronically using Gmail; what type of communication is this?", options: ["Email", "Video editing", "File compression", "Printing"], correctAnswer: 0, explanation: "Email (electronic mail) is used to send messages and attachments electronically." },
+      { id: 73, question: "Kojo receives a message that contains the sender’s address, subject line and message body; which service uses these features?", options: ["Email", "Search engine", "Browser", "Spreadsheet"], correctAnswer: 0, explanation: "Email messages include sender address, subject line, and message body as standard components." },
+      { id: 74, question: "When composing an email, Ama types a short description of the message topic in a special field; what is this field called?", options: ["Subject", "Header", "Footer", "Attachment"], correctAnswer: 0, explanation: "The subject field in an email provides a brief description of the message content." },
+      { id: 75, question: "A teacher sends a document along with the email message; what is the document called?", options: ["Attachment", "Extension", "Folder", "Template"], correctAnswer: 0, explanation: "Files sent along with an email are called attachments." },
+      { id: 76, question: "A student includes two recipients in the Cc field when sending an email; what does Cc mean?", options: ["Carbon copy", "Computer code", "Central control", "Command control"], correctAnswer: 0, explanation: "Cc stands for Carbon Copy, used to send copies of an email to additional recipients." },
+      { id: 77, question: "Which of the following is a valid example of an email address?", options: ["ama@yahoo.com", "ama@yahoo", "ama#yahoo.com", "ama.com"], correctAnswer: 0, explanation: "A valid email address includes a username, @ symbol, domain name, and extension (e.g., ama@yahoo.com)." },
+      { id: 78, question: "A student sends an email message to multiple recipients without showing their addresses to others; which feature is used?", options: ["Bcc", "Cc", "Reply", "Draft"], correctAnswer: 0, explanation: "Bcc (Blind Carbon Copy) hides recipient addresses from other recipients." },
+      { id: 79, question: "A learner types and edits a letter on the computer using formatting tools like bold and alignment; which software is he using?", options: ["Word processor", "Spreadsheet", "Browser", "Antivirus"], correctAnswer: 0, explanation: "A word processor is used for creating, editing, and formatting text documents." },
+      { id: 80, question: "When typing a report and correcting spelling errors automatically, which application is most suitable?", options: ["Word processor", "Database", "Calculator", "Paint"], correctAnswer: 0, explanation: "Word processors include spell-checking and grammar correction features." },
+      { id: 81, question: "Ama wants to perform calculations and organise numerical data in rows and columns; which application should she use?", options: ["Spreadsheet", "Word processor", "Browser", "Compiler"], correctAnswer: 0, explanation: "Spreadsheets are designed for organizing data in rows and columns and performing calculations." },
+      { id: 82, question: "In Excel, Kofi wants to find the total of values in cells A1 to A5; which function should he use?", options: ["SUM", "COUNT", "MAX", "MIN"], correctAnswer: 0, explanation: "The SUM function adds up a range of values in spreadsheet applications." },
+      { id: 83, question: "A student uses the formula =AVERAGE(B1:B5) in Excel; what will the function calculate?", options: ["Mean value", "Total value", "Maximum value", "Minimum value"], correctAnswer: 0, explanation: "The AVERAGE function calculates the arithmetic mean of a range of values." },
+      { id: 84, question: "When calculating the highest score among students in Excel, which function is most appropriate?", options: ["MAX", "SUM", "COUNT", "AVERAGE"], correctAnswer: 0, explanation: "The MAX function returns the highest value in a range of data." },
+      { id: 85, question: "Ama enters =MIN(C1:C10) in a worksheet; what result will Excel display?", options: ["Smallest value", "Largest value", "Total value", "Number of values"], correctAnswer: 0, explanation: "The MIN function returns the smallest value in a range of data." }
     ];
 
     let studentName = "";
@@ -577,7 +622,7 @@
               <div class="table-container ${i!==0?'hidden':''}">
                 <table class="admin-table">
                   <thead><tr><th>Name</th><th>Class</th><th>Score</th><th>%</th></tr></thead>
-                  <tbody>${groups[d].map(r=>`<tr><td>${r.name}</td><td>${r.class}</td><td>${r.score}/40</td><td>${r.pct}%</td></tr>`).join('')}</tbody>
+                  <tbody>${groups[d].map(r=>`<tr><td>${r.name}</td><td>${r.class}</td><td>${r.score}/85</td><td>${r.pct}%</td></tr>`).join('')}</tbody>
                 </table>
               </div>
             </div>`;
@@ -598,7 +643,7 @@
     };
 
     function start() {
-      selectedQuestions = [...quizData]; userAnswers = new Array(40).fill(null); currentQuestion = 0;
+      selectedQuestions = [...quizData]; userAnswers = new Array(85).fill(null); currentQuestion = 0;
       quizArea.classList.remove("hidden"); load();
       quizTimer = setInterval(() => {
         timeRemaining--; timer.textContent = formatTime(timeRemaining);
@@ -608,7 +653,7 @@
 
     function load() {
       const q = selectedQuestions[currentQuestion];
-      questionCounter.textContent = `Question ${currentQuestion+1} of 40`;
+      questionCounter.textContent = `Question ${currentQuestion+1} of 85`;
       questionText.textContent = q.question;
       optionsContainer.innerHTML = "";
       q.options.forEach(o => {
@@ -618,7 +663,7 @@
         optionsContainer.appendChild(b);
       });
       prevBtn.disabled = currentQuestion===0;
-      if(currentQuestion===39) { nextBtn.classList.add("hidden"); submitBtn.classList.remove("hidden"); }
+      if(currentQuestion===84) { nextBtn.classList.add("hidden"); submitBtn.classList.remove("hidden"); }
       else { nextBtn.classList.remove("hidden"); submitBtn.classList.add("hidden"); }
     }
 
@@ -637,8 +682,8 @@
           <p style="font-style:italic">💡 ${q.explanation}</p>
         </div>`;
       });
-      const pct = Math.round(score/40*100);
-      scoreDisplay.innerHTML = `<h3>${studentName} (${studentClass})</h3><h2>Score: ${score}/40 (${pct}%)</h2>`;
+      const pct = Math.round(score/85*100);
+      scoreDisplay.innerHTML = `<h3>${studentName} (${studentClass})</h3><h2>Score: ${score}/85 (${pct}%)</h2>`;
       summaryContainer.innerHTML = rev.join('');
       saveResult({ name: studentName, class: studentClass, score, pct, timestamp: new Date().toISOString() });
     }
